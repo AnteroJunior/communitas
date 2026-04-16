@@ -1,7 +1,7 @@
 import { UserContext, UserProvider } from "@/context/user-context";
 import {
-  PlayfairDisplay_400Regular,
-  useFonts,
+    PlayfairDisplay_400Regular,
+    useFonts,
 } from "@expo-google-fonts/playfair-display";
 import { SplashScreen, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -43,6 +43,16 @@ function RootNavigator() {
           options={{
             headerShown: true,
             title: "Criar conta",
+            contentStyle: { backgroundColor: "white" },
+          }}
+        />
+      </Stack.Protected>
+      <Stack.Protected guard={!user}>
+        <Stack.Screen
+          name="forgot-password"
+          options={{
+            headerShown: true,
+            title: "Recuperar senha",
             contentStyle: { backgroundColor: "white" },
           }}
         />

@@ -1,20 +1,30 @@
 import { globalStyle } from "@/styles/global";
 import Feather from "@expo/vector-icons/Feather";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 const GroupsCard = ({
   groupName,
   groupMembers,
   groupDescription,
+  icon = "✝️",
+  onPress,
 }: {
   groupName: string;
   groupMembers: number;
   groupDescription: string;
+  icon?: string;
+  onPress?: () => void;
 }) => {
   return (
-    <View style={style.container}>
+    <Pressable
+      style={style.container}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Abrir grupo ${groupName}`}
+      accessibilityHint="Abre os detalhes do grupo"
+    >
       <View style={style.description}>
-        <Text style={style.icon}>✝️</Text>
+        <Text style={style.icon}>{icon}</Text>
         <View>
           <Text style={style.groupName}>{groupName}</Text>
           <Text style={{ color: "gray" }}>{groupDescription}</Text>
@@ -29,7 +39,7 @@ const GroupsCard = ({
         size={28}
         color={globalStyle.secondaryTitle.color}
       />
-    </View>
+    </Pressable>
   );
 };
 
@@ -59,3 +69,4 @@ const style = StyleSheet.create({
 });
 
 export { GroupsCard };
+

@@ -91,7 +91,7 @@ const LoginForm = () => {
         <ActionText
           text="Esqueceu a senha?"
           customStyle={{ alignSelf: "flex-end" }}
-          onPress={() => alert("Esqueci, meu amigo!")}
+          onPress={() => router.push("/forgot-password")}
         />
       </View>
       <View style={{ width: "100%", paddingHorizontal: 20, gap: 20 }}>
@@ -111,3 +111,4 @@ const buttonStyle = {
 };
 
 export { LoginForm };
+

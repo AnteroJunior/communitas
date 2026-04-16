@@ -21,9 +21,9 @@ export default function Profile() {
       >
         <UserProfile />
         <UserCards
-          groups={user.createdGroups.length}
-          events={user.createdEvents.length}
-          posts={user.posts.length}
+          groups={user.createdGroups?.length || 0}
+          events={user.createdEvents?.length || 0}
+          posts={user.posts?.length || 0}
         />
         <UserActions />
       </SafeAreaView>

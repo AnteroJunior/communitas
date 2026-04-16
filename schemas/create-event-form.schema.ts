@@ -8,6 +8,8 @@ const createEventFormSchema = z.object({
   location: z.string("O campo local é obrigatório!"),
   invites: z.string().optional().default(""),
   global: z.boolean("O campo global é obrigatório!").default(true),
+  coverImageUrl: z.string().optional().default(""),
 });
 
 export { createEventFormSchema };
+

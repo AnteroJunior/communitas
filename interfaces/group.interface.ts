@@ -4,4 +4,6 @@ export interface IGroup {
   description: string;
   members: string[];
   icon: string;
+  creatorId?: string;
+  createdAt?: Date;
 }

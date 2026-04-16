@@ -18,6 +18,14 @@ export default function EventsLayout() {
           contentStyle: { backgroundColor: "white" },
         }}
       />
+      <Stack.Screen
+        name="[eventId]"
+        options={{
+          headerShown: true,
+          title: "Detalhes do evento",
+          contentStyle: { backgroundColor: "white" },
+        }}
+      />
     </Stack>
   );
 }

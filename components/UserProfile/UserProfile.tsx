@@ -6,10 +6,15 @@ import { TextWithSubtitle } from "../TitleWithSubtitle/TitleWithSubtitle";
 
 const UserProfile = () => {
   const { user } = useContext(UserContext)!;
+  const displayName = user?.name || user?.displayName || "Usuário";
 
   const getInitialLetters = (): string => {
-    const names = user.name.split(" ");
-    return names[0][0] + names[1][0];
+    const names = displayName.trim().split(" ").filter(Boolean);
+    if (names.length === 1) {
+      return names[0][0]?.toUpperCase() || "U";
+    }
+
+    return `${names[0][0] || "U"}${names[1][0] || "S"}`.toUpperCase();
   };
 
   const getUserRole = (): string => {
@@ -22,10 +27,13 @@ const UserProfile = () => {
 
   return (
     <>
-      <ProfilePicture initialLetters={getInitialLetters()} />
+      <ProfilePicture
+        initialLetters={getInitialLetters()}
+        imageUrl={user?.avatarUrl}
+      />
       <TextWithSubtitle
-        title={user.name}
-        subtitle={user.course + " | " + user.year + "° período"}
+        title={displayName}
+        subtitle={`${user.course || "Curso não informado"} | ${user.year || "-"}° período`}
         style={{
           mainTitle: { textAlign: "center" },
           secondaryTitle: { textAlign: "center" },
@@ -37,3 +45,4 @@ const UserProfile = () => {
 };
 
 export { UserProfile };
+

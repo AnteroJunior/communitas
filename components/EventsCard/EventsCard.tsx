@@ -1,6 +1,6 @@
 import Feather from "@expo/vector-icons/Feather";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Badge } from "../Badge/Badge";
 import { CustomButton } from "../CustomButton/CustomButton";
 import { TextWithIcon } from "../TextWithIcon/TextWithIcon";
@@ -12,11 +12,19 @@ interface IEventsCard {
   time: string;
   location: string;
   invites: number;
+  isAttending?: boolean;
+  onPress?: () => void;
 }
 
 const EventsCard = (data: IEventsCard) => {
   return (
-    <View style={style.container}>
+    <Pressable
+      style={style.container}
+      onPress={data.onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`Abrir evento ${data.title}`}
+      accessibilityHint="Abre os detalhes do evento"
+    >
       <View style={style.content}>
         <Badge
           backgroundColor="#4C5972"
@@ -42,12 +50,15 @@ const EventsCard = (data: IEventsCard) => {
         />
 
         <CustomButton
-          text="Participar"
-          buttonStyle={{ button: style.button, text: style.buttonText }}
+          text={data.isAttending ? "Participando" : "Participar"}
+          buttonStyle={{
+            button: data.isAttending ? style.buttonJoined : style.button,
+            text: data.isAttending ? style.buttonTextJoined : style.buttonText,
+          }}
           onPress={() => {}}
         />
       </View>
-    </View>
+    </Pressable>
   );
 };
 
@@ -81,6 +92,19 @@ const style = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
   },
+  buttonJoined: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 10,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: "#E3A62D",
+  },
+  buttonTextJoined: {
+    color: "#1A1A1A",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
 });
 
 export { EventsCard };
+

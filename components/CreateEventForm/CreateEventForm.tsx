@@ -1,12 +1,15 @@
 import { UserContext } from "@/context/user-context";
 import { CreateEventHelper } from "@/helpers/create-event.helper";
+import { UploadImageHelper } from "@/helpers/upload-image.helper";
 import { createEventFormSchema } from "@/schemas/create-event-form.schema";
 import { globalStyle } from "@/styles/global";
+import Feather from "@expo/vector-icons/Feather";
 import { zodResolver } from "@hookform/resolvers/zod";
+import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import { useContext, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Button, StyleSheet, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import * as z from "zod";
 import { CustomButton } from "../CustomButton/CustomButton";
@@ -17,6 +20,8 @@ const CreateEventForm = () => {
   const { user } = useContext(UserContext)!;
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
+  const [coverPreviewUri, setCoverPreviewUri] = useState("");
+  const [coverBase64DataUrl, setCoverBase64DataUrl] = useState("");
 
   const {
     control,
@@ -32,17 +37,66 @@ const CreateEventForm = () => {
       location: "",
       invites: "0",
       global: true,
+      coverImageUrl: "",
     },
   });
 
+  const pickCover = async (fromCamera: boolean) => {
+    if (fromCamera) {
+      const permission = await ImagePicker.requestCameraPermissionsAsync();
+      if (!permission.granted) {
+        alert("Precisamos de permissão de câmera para tirar fotos.");
+        return;
+      }
+    }
+
+    const result = fromCamera
+      ? await ImagePicker.launchCameraAsync({
+          mediaTypes: ["images"],
+          quality: 0.8,
+          allowsEditing: true,
+          base64: true,
+        })
+      : await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: ["images"],
+          quality: 0.8,
+          allowsEditing: true,
+          base64: true,
+        });
+
+    if (!result.canceled) {
+      setCoverPreviewUri(result.assets[0].uri);
+      setCoverBase64DataUrl(
+        result.assets[0].base64
+          ? `data:${result.assets[0].mimeType || "image/jpeg"};base64,${result.assets[0].base64}`
+          : "",
+      );
+    }
+  };
+
   const submit = async (event: z.infer<typeof createEventFormSchema>) => {
     try {
-      await CreateEventHelper(event, user.id);
+      let coverImageUrl = "";
+
+      if (coverBase64DataUrl) {
+        coverImageUrl = await UploadImageHelper({
+          folder: "events",
+          base64DataUrl: coverBase64DataUrl,
+        });
+      }
+
+      await CreateEventHelper(
+        {
+          ...event,
+          coverImageUrl,
+        },
+        user.id,
+      );
       alert("Evento criado com sucesso!");
       return router.push("/(tabs)/events");
     } catch (error: any) {
       console.error(error);
-      alert("Erro ao criar evento! Tente novamente!");
+      alert(error?.message || "Erro ao criar evento! Tente novamente!");
     }
   };
 
@@ -106,6 +160,37 @@ const CreateEventForm = () => {
           )}
         />
 
+        <View style={styles.mediaContainer}>
+          <Text style={globalStyle.label}>Capa do evento</Text>
+          {coverPreviewUri ? (
+            <Image
+              source={{ uri: coverPreviewUri }}
+              style={styles.coverPreview}
+              accessibilityLabel="Pré-visualização da capa do evento"
+            />
+          ) : null}
+          <View style={styles.mediaActions}>
+            <Pressable
+              onPress={() => pickCover(false)}
+              style={styles.mediaButton}
+              accessibilityRole="button"
+              accessibilityLabel="Selecionar capa da galeria"
+            >
+              <Feather name="image" size={18} color="#2E3D5F" />
+              <Text style={styles.mediaButtonText}>Galeria</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => pickCover(true)}
+              style={styles.mediaButton}
+              accessibilityRole="button"
+              accessibilityLabel="Tirar foto para capa do evento"
+            >
+              <Feather name="camera" size={18} color="#2E3D5F" />
+              <Text style={styles.mediaButtonText}>Câmera</Text>
+            </Pressable>
+          </View>
+        </View>
+
         <Controller
           control={control}
           name="invites"
@@ -119,49 +204,76 @@ const CreateEventForm = () => {
                 onChangeText={onChange}
                 onBlur={onBlur}
               />
-              {errors.location && (
-                <ErrorMessage text={errors.location.message} />
-              )}
+              {errors.invites && <ErrorMessage text={errors.invites.message} />}
             </>
           )}
         />
 
-        <View style={{ gap: 20, flexDirection: "row" }}>
+        <View style={styles.dateTimeRow}>
           <Controller
             control={control}
             name="date"
             render={({ field: { onChange, value } }) => (
-              <>
-                <InputWithLabel
-                  label="Data do evento"
-                  value={value.toLocaleDateString("pt-BR")}
-                  onPressIn={() => setShowDatePicker(true)}
-                />
+              <View style={styles.dateFieldBlock}>
+                <Text style={globalStyle.label}>Data do evento</Text>
+                <Pressable
+                  style={styles.pickerField}
+                  onPress={() => setShowDatePicker(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Selecionar data do evento"
+                  accessibilityHint="Abre o seletor de data"
+                >
+                  <Text style={styles.pickerFieldText}>
+                    {value.toLocaleDateString("pt-BR")}
+                  </Text>
+                  <Feather name="calendar" size={18} color="#2E3D5F" />
+                </Pressable>
                 <DateTimePickerModal
                   isVisible={showDatePicker}
                   mode="date"
-                  onConfirm={onChange}
+                  onConfirm={(selectedDate) => {
+                    onChange(selectedDate);
+                    setShowDatePicker(false);
+                  }}
                   onCancel={() => setShowDatePicker(false)}
                 />
-              </>
+              </View>
             )}
           />
+
           <Controller
             control={control}
             name="time"
             render={({ field: { onChange, value } }) => (
-              <>
-                <Button
-                  title={value.toString()}
+              <View style={styles.timeFieldBlock}>
+                <Text style={globalStyle.label}>Horário</Text>
+                <Pressable
+                  style={styles.pickerField}
                   onPress={() => setShowTimePicker(true)}
-                />
+                  accessibilityRole="button"
+                  accessibilityLabel="Selecionar horário do evento"
+                  accessibilityHint="Abre o seletor de horário"
+                >
+                  <Text style={styles.pickerFieldText}>
+                    {value || "Selecionar horário"}
+                  </Text>
+                  <Feather name="clock" size={18} color="#2E3D5F" />
+                </Pressable>
                 <DateTimePickerModal
                   isVisible={showTimePicker}
                   mode="time"
-                  onConfirm={onChange}
+                  onConfirm={(selectedTime) => {
+                    const timeText = selectedTime.toLocaleTimeString("pt-BR", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    });
+
+                    onChange(timeText);
+                    setShowTimePicker(false);
+                  }}
                   onCancel={() => setShowTimePicker(false)}
                 />
-              </>
+              </View>
             )}
           />
         </View>
@@ -206,6 +318,61 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     gap: 20,
   },
+  mediaContainer: {
+    gap: 10,
+  },
+  mediaActions: {
+    flexDirection: "row",
+    gap: 10,
+  },
+  mediaButton: {
+    borderWidth: 1,
+    borderColor: "#E0E0E0",
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    minHeight: 44,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+  },
+  mediaButtonText: {
+    color: "#2E3D5F",
+    fontWeight: "600",
+  },
+  coverPreview: {
+    width: "100%",
+    height: 180,
+    borderRadius: 10,
+  },
+  dateTimeRow: {
+    flexDirection: "row",
+    gap: 12,
+  },
+  dateFieldBlock: {
+    flex: 1,
+    gap: 8,
+  },
+  timeFieldBlock: {
+    width: 160,
+    gap: 8,
+  },
+  pickerField: {
+    minHeight: 52,
+    backgroundColor: "#F2F2F2",
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    borderWidth: 1,
+    borderColor: "#E1E1E1",
+  },
+  pickerFieldText: {
+    color: "#222",
+    fontSize: 16,
+  },
 });
 
 export { CreateEventForm };
+

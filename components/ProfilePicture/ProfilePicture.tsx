@@ -1,10 +1,24 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
 
-const ProfilePicture = ({ initialLetters }: { initialLetters: string }) => {
+const ProfilePicture = ({
+  initialLetters,
+  imageUrl,
+}: {
+  initialLetters: string;
+  imageUrl?: string;
+}) => {
   return (
     <View style={{ alignItems: "center" }}>
       <View style={styles.img}>
-        <Text style={styles.text}>{initialLetters}</Text>
+        {imageUrl ? (
+          <Image
+            source={{ uri: imageUrl }}
+            style={styles.avatarImage}
+            accessibilityLabel="Foto de perfil"
+          />
+        ) : (
+          <Text style={styles.text}>{initialLetters}</Text>
+        )}
       </View>
     </View>
   );
@@ -23,6 +37,12 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: "bold",
   },
+  avatarImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 50,
+  },
 });
 
 export { ProfilePicture };
+

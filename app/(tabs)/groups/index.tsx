@@ -4,11 +4,11 @@ import { IGroup } from "@/interfaces/group.interface";
 import { globalStyle } from "@/styles/global";
 import Entypo from "@expo/vector-icons/Entypo";
 import { router } from "expo-router";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import {
+  FlatList,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -19,72 +19,116 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function Groups() {
   const [searchGroups, setSearchGroups] = useState("");
   const [groups, setGroups] = useState<IGroup[]>([]);
+  const [groupsError, setGroupsError] = useState("");
 
   useEffect(() => {
-    getDocs(collection(db, "groups")).then((snapshot) => {
-      console.log(snapshot.docs);
-      setGroups(
-        snapshot.docs.map((doc) => ({ ...(doc.data() as IGroup), id: doc.id })),
-      );
-    });
+    const unsubscribe = onSnapshot(
+      collection(db, "groups"),
+      (snapshot) => {
+        setGroupsError("");
+        setGroups(
+          snapshot.docs.map((item) => ({
+            ...(item.data() as Omit<IGroup, "id">),
+            id: item.id,
+          })),
+        );
+      },
+      () => {
+        setGroupsError("Sem permissão para carregar grupos.");
+      },
+    );
+
+    return unsubscribe;
   }, []);
 
   const handleChange = (text: string) => {
-    if (text.length > 3) {
-      setSearchGroups(text);
-    }
+    setSearchGroups(text);
   };
 
+  const visibleGroups = groups.filter((group) => {
+    if (searchGroups.trim().length < 2) {
+      return true;
+    }
+
+    return group.name.toLowerCase().includes(searchGroups.toLowerCase());
+  });
+
+  const renderGroupCard = ({ item }: { item: IGroup }) => (
+    <View style={style.groupItem}>
+      <GroupsCard
+        groupName={item.name}
+        groupMembers={item.members.length}
+        groupDescription={item.description}
+        icon={item.icon}
+        onPress={() => router.push(`/(tabs)/groups/${item.id}`)}
+      />
+    </View>
+  );
+
   return (
-    <ScrollView style={{ backgroundColor: "white", paddingHorizontal: 20 }}>
-      <SafeAreaView style={{ flex: 1, gap: 20 }}>
-        <View style={style.header}>
-          <Text style={globalStyle.mainTitle}>Grupos</Text>
-          <Pressable
-            style={globalStyle.createButton}
-            onPress={() => router.push("/(tabs)/groups/create-group")}
-          >
-            <View style={globalStyle.createButtonInside}>
-              <Entypo name="plus" size={24} color="white" />
-              <Text style={globalStyle.createButtonText}>Criar</Text>
+    <SafeAreaView style={{ flex: 1 }}>
+      <FlatList
+        data={visibleGroups}
+        renderItem={renderGroupCard}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={style.flatListContent}
+        scrollEnabled={true}
+        ListHeaderComponent={
+          <View>
+            <View style={style.header}>
+              <Text style={globalStyle.mainTitle}>Grupos</Text>
+              <Pressable
+                style={globalStyle.createButton}
+                onPress={() => router.push("/(tabs)/groups/create-group")}
+              >
+                <View style={globalStyle.createButtonInside}>
+                  <Entypo name="plus" size={24} color="white" />
+                  <Text style={globalStyle.createButtonText}>Criar</Text>
+                </View>
+              </Pressable>
             </View>
-          </Pressable>
-        </View>
-        <View>
-          <TextInput
-            value={searchGroups}
-            defaultValue=""
-            placeholder="Buscar grupos..."
-            onChangeText={handleChange}
-            style={{ ...globalStyle.input, padding: 20 }}
-          />
-        </View>
-        <View style={{ gap: 10 }}>
-          {groups.length ? (
-            groups.map((group, index) => (
-              <GroupsCard
-                key={index}
-                groupName={group.name}
-                groupMembers={group.members.length}
-                groupDescription={group.description}
-              />
-            ))
-          ) : (
-            <View style={{ alignItems: "center" }}>
+            <TextInput
+              value={searchGroups}
+              defaultValue=""
+              placeholder="Buscar grupos..."
+              onChangeText={handleChange}
+              style={{ ...globalStyle.input, padding: 20, marginBottom: 10 }}
+            />
+            {groupsError ? (
+              <Text style={style.errorText}>{groupsError}</Text>
+            ) : null}
+          </View>
+        }
+        ListEmptyComponent={
+          !groupsError ? (
+            <View style={{ alignItems: "center", paddingVertical: 40 }}>
               <Text style={{ color: "gray" }}>Nenhum grupo encontrado</Text>
             </View>
-          )}
-        </View>
-      </SafeAreaView>
-    </ScrollView>
+          ) : null
+        }
+      />
+    </SafeAreaView>
   );
 }
 
 const style = StyleSheet.create({
+  flatListContent: {
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    gap: 10,
+  },
+  groupItem: {
+    marginBottom: 10,
+  },
   header: {
-    gap: 20,
     flexDirection: "row",
+    gap: 10,
     justifyContent: "space-between",
-    alignItems: "center",
+    marginBottom: 16,
+  },
+  errorText: {
+    color: "#B42318",
+    fontSize: 14,
+    marginBottom: 10,
   },
 });

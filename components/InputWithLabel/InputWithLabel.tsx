@@ -1,10 +1,10 @@
 import { globalStyle } from "@/styles/global";
 import {
-  KeyboardTypeOptions,
-  Text,
-  TextInput,
-  TextInputProps,
-  View,
+    KeyboardTypeOptions,
+    Text,
+    TextInput,
+    TextInputProps,
+    View,
 } from "react-native";
 
 interface InputWithLabelProps extends TextInputProps {
@@ -28,6 +28,9 @@ const InputWithLabel = ({
         keyboardType={inputKeybordType}
         style={globalStyle.input}
         placeholder={placeholder}
+        accessibilityLabel={label}
+        accessibilityHint={placeholder || `Campo ${label}`}
+        accessibilityRole="none"
         value={value}
         {...args}
       />
@@ -36,3 +39,4 @@ const InputWithLabel = ({
 };
 
 export { InputWithLabel };
+

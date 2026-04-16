@@ -1,12 +1,16 @@
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import { TextWithSubtitle } from "../TitleWithSubtitle/TitleWithSubtitle";
 
 export const Logo = () => {
   return (
     <View style={{ display: "flex", alignItems: "center" }}>
       <View style={style.logoImage}>
-        <MaterialCommunityIcons name="cross-outline" size={36} color="black" />
+        <Image
+          source={require("@/assets/images/splash-icon.png")}
+          style={style.logoImageAsset}
+          accessibilityIgnoresInvertColors
+          accessibilityLabel="Logo Communitas"
+        />
       </View>
       <TextWithSubtitle
         title="Communitas"
@@ -22,13 +26,16 @@ export const Logo = () => {
 
 const style = StyleSheet.create({
   logoImage: {
-    backgroundColor: "#E3A62D",
     width: 64,
     height: 64,
     borderRadius: 10,
-    display: "flex",
+    overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
+  },
+  logoImageAsset: {
+    width: "100%",
+    height: "100%",
   },
   mainTitle: {
     fontSize: 32,

@@ -1,77 +1,139 @@
 import { EventsCard } from "@/components/EventsCard/EventsCard";
+import { db } from "@/config/firebase";
+import { UserContext } from "@/context/user-context";
+import { IEvent } from "@/interfaces/event.interface";
 import { globalStyle } from "@/styles/global";
 import Entypo from "@expo/vector-icons/Entypo";
 import { router } from "expo-router";
-import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
+import { useContext, useEffect, useState } from "react";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Events() {
-  const [events, setEvents] = useState([
-    {
-      title: "Evento 1",
-      global: true,
-      date: new Date().toLocaleDateString("pt-BR"),
-      time: new Date().getHours() + "h" + new Date().getMinutes(),
-      location: "Local 1",
-      members: ["Membro 1", "Membro 2", "Membro 3"],
-    },
-  ]);
+  const { user } = useContext(UserContext)!;
+  const [events, setEvents] = useState<IEvent[]>([]);
+  const [eventsError, setEventsError] = useState("");
+
+  const formatEventDate = (date: IEvent["date"]) => {
+    if (typeof (date as any)?.toDate === "function") {
+      return (date as any).toDate().toLocaleDateString("pt-BR");
+    }
+
+    return (date as Date).toLocaleDateString("pt-BR");
+  };
+
+  useEffect(() => {
+    const eventsQuery = query(
+      collection(db, "events"),
+      orderBy("createdAt", "desc"),
+    );
+
+    const unsubscribe = onSnapshot(
+      eventsQuery,
+      (snapshot) => {
+        setEventsError("");
+        setEvents(
+          snapshot.docs.map((item) => ({
+            ...(item.data() as Omit<IEvent, "id">),
+            id: item.id,
+          })),
+        );
+      },
+      () => {
+        setEventsError("Sem permissão para carregar eventos.");
+      },
+    );
+
+    return unsubscribe;
+  }, []);
+
+  const renderEventCard = ({ item }: { item: IEvent }) => (
+    <View style={style.eventItem}>
+      <EventsCard
+        title={item.title}
+        date={formatEventDate(item.date)}
+        global={item.global}
+        time={item.time}
+        location={item.location}
+        invites={item.invites?.length || 0}
+        isAttending={item.invites?.includes(user.id)}
+        onPress={() => router.push(`/(tabs)/events/${item.id}`)}
+      />
+    </View>
+  );
 
   return (
-    <ScrollView style={{ backgroundColor: "white", paddingHorizontal: 20 }}>
-      <SafeAreaView style={{ flex: 1, gap: 20 }}>
-        <View style={style.header}>
-          <View style={{ width: "60%" }}>
-            <Text style={globalStyle.mainTitle}>Eventos</Text>
-            <Text
-              style={{
-                ...globalStyle.secondaryTitle,
-                fontSize: 18,
-              }}
-            >
-              Próximos encontros da comunidade
-            </Text>
-          </View>
-          <Pressable
-            style={globalStyle.createButton}
-            onPress={() => router.push("/(tabs)/events/create-event")}
-          >
-            <View style={globalStyle.createButtonInside}>
-              <Entypo name="plus" size={24} color="white" />
-              <Text style={globalStyle.createButtonText}>Criar</Text>
+    <SafeAreaView style={{ flex: 1 }}>
+      <FlatList
+        data={events}
+        renderItem={renderEventCard}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={style.flatListContent}
+        ListHeaderComponent={
+          <View>
+            <View style={style.header}>
+              <View style={style.headerTextBlock}>
+                <Text style={globalStyle.mainTitle}>Eventos</Text>
+                <Text
+                  style={{
+                    ...globalStyle.secondaryTitle,
+                    fontSize: 18,
+                  }}
+                >
+                  Próximos encontros da comunidade
+                </Text>
+              </View>
+              <Pressable
+                style={globalStyle.createButton}
+                onPress={() => router.push("/(tabs)/events/create-event")}
+              >
+                <View style={globalStyle.createButtonInside}>
+                  <Entypo name="plus" size={24} color="white" />
+                  <Text style={globalStyle.createButtonText}>Criar</Text>
+                </View>
+              </Pressable>
             </View>
-          </Pressable>
-        </View>
-        <View style={{ gap: 10 }}>
-          {events.length ? (
-            events.map((event, index) => (
-              <EventsCard
-                key={index}
-                title={event.title}
-                date={event.date}
-                global={event.global}
-                time={event.time}
-                location={event.location}
-                invites={event.members.length}
-              />
-            ))
-          ) : (
-            <View style={{ alignItems: "center" }}>
+            {eventsError ? (
+              <Text style={style.errorText}>{eventsError}</Text>
+            ) : null}
+          </View>
+        }
+        ListEmptyComponent={
+          !eventsError ? (
+            <View style={{ alignItems: "center", paddingVertical: 40 }}>
               <Text style={{ color: "gray" }}>Nenhum evento encontrado</Text>
             </View>
-          )}
-        </View>
-      </SafeAreaView>
-    </ScrollView>
+          ) : null
+        }
+      />
+    </SafeAreaView>
   );
 }
 
 const style = StyleSheet.create({
+  headerTextBlock: {
+    flex: 1,
+    marginRight: 12,
+  },
+  flatListContent: {
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    gap: 10,
+  },
+  eventItem: {
+    marginBottom: 10,
+  },
   header: {
-    gap: 20,
     flexDirection: "row",
+    gap: 7,
     justifyContent: "space-between",
+    marginBottom: 16,
     alignItems: "center",
+  },
+  errorText: {
+    color: "#B42318",
+    fontSize: 14,
+    marginBottom: 10,
   },
 });

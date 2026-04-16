@@ -18,6 +18,14 @@ export default function GroupLayout() {
           contentStyle: { backgroundColor: "white" },
         }}
       />
+      <Stack.Screen
+        name="[groupId]"
+        options={{
+          headerShown: true,
+          title: "Detalhes do grupo",
+          contentStyle: { backgroundColor: "white" },
+        }}
+      />
     </Stack>
   );
 }
