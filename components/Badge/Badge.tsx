@@ -10,8 +10,9 @@ const Badge = ({
   backgroundColor: string;
 }) => {
   return (
-    <View style={{ alignItems: "center" }}>
+    <View style={{ alignItems: "center" }} accessible accessibilityRole="text">
       <Text
+        accessibilityLabel={text}
         style={{
           color: color,
           backgroundColor: backgroundColor,
@@ -27,3 +28,4 @@ const Badge = ({
 };
 
 export { Badge };
+

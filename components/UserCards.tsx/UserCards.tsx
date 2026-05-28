@@ -13,12 +13,20 @@ const UserCards = ({
 }) => {
   return (
     <View style={style.view}>
-      <View style={style.cards}>
+      <View
+        style={style.cards}
+        accessible
+        accessibilityLabel={`${groups} grupos`}
+      >
         <Feather name="users" size={28} color={globalStyle.actionText.color} />
         <Text style={style.total}>{groups}</Text>
         <Text style={style.title}>Grupos</Text>
       </View>
-      <View style={style.cards}>
+      <View
+        style={style.cards}
+        accessible
+        accessibilityLabel={`${events} eventos`}
+      >
         <Feather
           name="calendar"
           size={28}
@@ -27,7 +35,11 @@ const UserCards = ({
         <Text style={style.total}>{events}</Text>
         <Text style={style.title}>Eventos</Text>
       </View>
-      <View style={style.cards}>
+      <View
+        style={style.cards}
+        accessible
+        accessibilityLabel={`${posts} publicações`}
+      >
         <Feather
           name="book-open"
           size={28}
@@ -71,3 +83,4 @@ const style = StyleSheet.create({
 });
 
 export { UserCards };
+

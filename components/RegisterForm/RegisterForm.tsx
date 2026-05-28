@@ -125,11 +125,9 @@ const RegisterForm = () => {
           buttonStyle={buttonStyle}
         />
       </View>
-      <View style={{ ...style.viewStyle, alignItems: "center" }}>
-        <Text>
-          Já tem conta?{" "}
-          <ActionText text="Faça login" onPress={() => router.push("/")} />
-        </Text>
+      <View style={style.footer}>
+        <Text style={style.footerText}>Já tem conta?</Text>
+        <ActionText text="Faça login" onPress={() => router.push("/")} />
       </View>
     </View>
   );
@@ -137,7 +135,7 @@ const RegisterForm = () => {
 
 const buttonStyle = {
   button: globalStyle.actionButton,
-  text: { color: "#FFF", fontSize: 18 },
+  text: { color: "#1A1A1A", fontSize: 18 },
 };
 
 const style = StyleSheet.create({
@@ -145,6 +143,18 @@ const style = StyleSheet.create({
     paddingHorizontal: 20,
     gap: 20,
   },
+  footer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingHorizontal: 20,
+    paddingBottom: 24,
+  },
+  footerText: {
+    textAlign: "center",
+  },
 });
 
 export { RegisterForm };
+

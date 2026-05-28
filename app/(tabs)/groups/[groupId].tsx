@@ -227,6 +227,10 @@ export default function GroupDetail() {
                 isMember ? "Sair do grupo" : "Participar do grupo"
               }
               accessibilityHint="Alterna sua participação neste grupo"
+              accessibilityState={{
+                disabled: isMembershipLoading || isCreator,
+                busy: isMembershipLoading,
+              }}
             >
               <Text style={styles.membershipButtonText}>
                 {isMembershipLoading
@@ -278,7 +282,13 @@ export default function GroupDetail() {
             />
 
             {postError ? (
-              <Text style={styles.errorText}>{postError}</Text>
+              <Text
+                style={styles.errorText}
+                accessibilityRole="alert"
+                accessibilityLiveRegion="polite"
+              >
+                {postError}
+              </Text>
             ) : null}
 
             {groupPosts.length ? (
@@ -469,5 +479,5 @@ const styles = StyleSheet.create({
 
 const buttonStyle = {
   button: globalStyle.actionButton,
-  text: { color: "#FFF", fontSize: 16 },
+  text: { color: "#1A1A1A", fontSize: 16 },
 };

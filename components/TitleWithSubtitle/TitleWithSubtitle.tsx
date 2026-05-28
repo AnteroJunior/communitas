@@ -13,7 +13,10 @@ interface ITextWithSubtitle {
 const TextWithSubtitle = ({ title, subtitle, style }: ITextWithSubtitle) => {
   return (
     <View>
-      <Text style={{ ...globalStyle.mainTitle, ...style?.mainTitle }}>
+      <Text
+        accessibilityRole="header"
+        style={{ ...globalStyle.mainTitle, ...style?.mainTitle }}
+      >
         {title}
       </Text>
       <Text style={{ ...globalStyle.secondaryTitle, ...style?.secondaryTitle }}>
@@ -24,3 +27,4 @@ const TextWithSubtitle = ({ title, subtitle, style }: ITextWithSubtitle) => {
 };
 
 export { TextWithSubtitle };
+

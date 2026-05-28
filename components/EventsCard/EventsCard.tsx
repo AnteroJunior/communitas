@@ -2,7 +2,6 @@ import Feather from "@expo/vector-icons/Feather";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Badge } from "../Badge/Badge";
-import { CustomButton } from "../CustomButton/CustomButton";
 import { TextWithIcon } from "../TextWithIcon/TextWithIcon";
 
 interface IEventsCard {
@@ -49,14 +48,21 @@ const EventsCard = (data: IEventsCard) => {
           icon={<Feather name="users" size={18} color="white" />}
         />
 
-        <CustomButton
-          text={data.isAttending ? "Participando" : "Participar"}
-          buttonStyle={{
-            button: data.isAttending ? style.buttonJoined : style.button,
-            text: data.isAttending ? style.buttonTextJoined : style.buttonText,
-          }}
-          onPress={() => {}}
-        />
+        <View
+          style={data.isAttending ? style.buttonJoined : style.button}
+          accessibilityRole="text"
+          accessibilityLabel={
+            data.isAttending
+              ? "Você está participando deste evento"
+              : "Você ainda não confirmou presença"
+          }
+        >
+          <Text
+            style={data.isAttending ? style.buttonTextJoined : style.buttonText}
+          >
+            {data.isAttending ? "Participando" : "Ainda não confirmado"}
+          </Text>
+        </View>
       </View>
     </Pressable>
   );
@@ -86,11 +92,14 @@ const style = StyleSheet.create({
     backgroundColor: "#E3A62D",
     borderRadius: 10,
     padding: 10,
+    minHeight: 44,
+    justifyContent: "center",
   },
   buttonText: {
-    color: "white",
+    color: "#1A1A1A",
     fontSize: 16,
     fontWeight: "bold",
+    textAlign: "center",
   },
   buttonJoined: {
     backgroundColor: "#FFFFFF",
@@ -98,11 +107,14 @@ const style = StyleSheet.create({
     padding: 10,
     borderWidth: 1,
     borderColor: "#E3A62D",
+    minHeight: 44,
+    justifyContent: "center",
   },
   buttonTextJoined: {
     color: "#1A1A1A",
     fontSize: 16,
     fontWeight: "bold",
+    textAlign: "center",
   },
 });
 

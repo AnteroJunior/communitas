@@ -30,6 +30,7 @@ const UserProfile = () => {
       <ProfilePicture
         initialLetters={getInitialLetters()}
         imageUrl={user?.avatarUrl}
+        accessibilityLabel={`Foto de perfil de ${displayName}`}
       />
       <TextWithSubtitle
         title={displayName}
@@ -39,7 +40,7 @@ const UserProfile = () => {
           secondaryTitle: { textAlign: "center" },
         }}
       />
-      <Badge text={getUserRole()} backgroundColor="#f7d792" color="#E8B130" />
+      <Badge text={getUserRole()} backgroundColor="#F7D792" color="#5A3B00" />
     </>
   );
 };

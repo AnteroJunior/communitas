@@ -84,7 +84,6 @@ const EditForm = () => {
   ): Promise<void> => {
     try {
       const response = await EditProfileFormHelper(event, user.id);
-      console.log(user);
       if (response) {
         alert("Usuário atualizado com sucesso!");
         const docSnapshot = await getDoc(doc(db, "users", user.id));
@@ -213,7 +212,7 @@ const EditForm = () => {
 
 const buttonStyle = {
   button: globalStyle.actionButton,
-  text: { color: "#FFF", fontSize: 18 },
+  text: { color: "#1A1A1A", fontSize: 18 },
 };
 
 const style = StyleSheet.create({

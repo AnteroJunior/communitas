@@ -1,5 +1,5 @@
 import { globalStyle } from "@/styles/global";
-import { Text, TextStyle } from "react-native";
+import { Pressable, Text, TextStyle } from "react-native";
 
 const ActionText = ({
   text,
@@ -11,13 +11,17 @@ const ActionText = ({
   onPress: () => void;
 }) => {
   return (
-    <Text
-      style={{ ...customStyle, ...globalStyle.actionText }}
+    <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={text}
+      hitSlop={8}
+      style={{ minHeight: 44, justifyContent: "center" }}
     >
-      {text}
-    </Text>
+      <Text style={{ ...customStyle, ...globalStyle.actionText }}>{text}</Text>
+    </Pressable>
   );
 };
 
 export { ActionText };
+

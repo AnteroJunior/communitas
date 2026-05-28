@@ -22,13 +22,13 @@ const style = StyleSheet.create({
   },
 
   actionText: {
-    color: "#E8B130",
+    color: "#6A4A00",
     fontSize: 16,
     fontWeight: 500,
   },
 
   errorText: {
-    color: "red",
+    color: "#B00020",
     fontSize: 16,
     fontWeight: 500,
   },
@@ -50,7 +50,7 @@ const style = StyleSheet.create({
     borderRadius: 15,
   },
   createButtonText: {
-    color: "#FFF",
+    color: "#1A1A1A",
     fontSize: 16,
     fontWeight: "bold",
   },
@@ -62,3 +62,4 @@ const style = StyleSheet.create({
 });
 
 export { style as globalStyle };
+

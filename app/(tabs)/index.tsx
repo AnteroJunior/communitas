@@ -10,12 +10,12 @@ import { IPost } from "@/interfaces/post.interface";
 import { globalStyle } from "@/styles/global";
 import { router } from "expo-router";
 import {
-  collection,
-  limit,
-  onSnapshot,
-  orderBy,
-  query,
-  where,
+    collection,
+    limit,
+    onSnapshot,
+    orderBy,
+    query,
+    where,
 } from "firebase/firestore";
 import { useContext, useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -128,16 +128,26 @@ export default function HomeScreen() {
     <ScrollView style={{ backgroundColor: "white" }}>
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
-          <Text style={globalStyle.mainTitle}>Início</Text>
+          <Text style={globalStyle.mainTitle} accessibilityRole="header">
+            Início
+          </Text>
           <Text style={styles.subtitle}>
             Partilhe a caminhada com a comunidade
           </Text>
         </View>
 
         <View style={styles.sectionBlock}>
-          <Text style={styles.sectionTitle}>Próximos eventos</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">
+            Próximos eventos
+          </Text>
           {eventError ? (
-            <Text style={styles.errorText}>{eventError}</Text>
+            <Text
+              style={styles.errorText}
+              accessibilityRole="alert"
+              accessibilityLiveRegion="polite"
+            >
+              {eventError}
+            </Text>
           ) : events.length ? (
             <ScrollView
               horizontal
@@ -171,8 +181,18 @@ export default function HomeScreen() {
         <PostComposer onCreated={() => {}} />
 
         <View style={styles.postsList}>
-          <Text style={styles.sectionTitle}>Publicações</Text>
-          {feedError ? <Text style={styles.errorText}>{feedError}</Text> : null}
+          <Text style={styles.sectionTitle} accessibilityRole="header">
+            Publicações
+          </Text>
+          {feedError ? (
+            <Text
+              style={styles.errorText}
+              accessibilityRole="alert"
+              accessibilityLiveRegion="polite"
+            >
+              {feedError}
+            </Text>
+          ) : null}
           {posts.length ? (
             posts.map((post) => (
               <PostCard

@@ -48,12 +48,20 @@ const CreateGroupForm = () => {
           control={control}
           name="icon"
           render={({ field: { value, onChange } }) => (
-            <View style={styles.container}>
+            <View
+              style={styles.container}
+              accessibilityRole="radiogroup"
+              accessibilityLabel="Selecionar ícone do grupo"
+            >
               {GROUP_EMOJIS.map((emoji) => (
                 <Pressable
                   key={emoji}
                   style={[styles.emojiBox, value === emoji && styles.selected]}
                   onPress={() => onChange(emoji)}
+                  accessibilityRole="radio"
+                  accessibilityLabel={`Ícone ${emoji}`}
+                  accessibilityState={{ selected: value === emoji }}
+                  hitSlop={8}
                 >
                   <Text style={styles.emoji}>{emoji}</Text>
                 </Pressable>
@@ -113,7 +121,7 @@ const CreateGroupForm = () => {
 
 const buttonStyle = {
   button: globalStyle.actionButton,
-  text: { color: "#FFF", fontSize: 18 },
+  text: { color: "#1A1A1A", fontSize: 18 },
 };
 
 const styles = StyleSheet.create({
@@ -143,3 +151,4 @@ const styles = StyleSheet.create({
 });
 
 export { CreateGroupForm };
+

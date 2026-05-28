@@ -21,16 +21,21 @@ const InputWithLabel = ({
   value,
   ...args
 }: InputWithLabelProps) => {
+  const labelId = `${label.replace(/\s+/g, "-").toLowerCase()}-label`;
+
   return (
     <View>
-      <Text style={globalStyle.label}>{label}</Text>
+      <Text nativeID={labelId} style={globalStyle.label}>
+        {label}
+      </Text>
       <TextInput
         keyboardType={inputKeybordType}
         style={globalStyle.input}
         placeholder={placeholder}
+        allowFontScaling
         accessibilityLabel={label}
         accessibilityHint={placeholder || `Campo ${label}`}
-        accessibilityRole="none"
+        accessibilityLabelledBy={labelId}
         value={value}
         {...args}
       />

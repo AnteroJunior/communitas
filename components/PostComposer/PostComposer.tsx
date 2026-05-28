@@ -1,4 +1,5 @@
 import { CustomButton } from "@/components/CustomButton/CustomButton";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { InputWithLabel } from "@/components/InputWithLabel/InputWithLabel";
 import { UserContext } from "@/context/user-context";
 import { CreatePostHelper } from "@/helpers/create-post.helper";
@@ -133,9 +134,7 @@ const PostComposer = ({ onCreated, groupId = "" }: PostComposerProps) => {
           />
         )}
       />
-      {errors.content && (
-        <Text style={globalStyle.errorText}>{errors.content.message}</Text>
-      )}
+      <ErrorMessage text={errors.content?.message?.toString()} />
 
       {imageUri ? (
         <Image
@@ -183,7 +182,7 @@ const PostComposer = ({ onCreated, groupId = "" }: PostComposerProps) => {
 
 const buttonStyle = {
   button: globalStyle.actionButton,
-  text: { color: "#FFF", fontSize: 18 },
+  text: { color: "#1A1A1A", fontSize: 18 },
 };
 
 const styles = StyleSheet.create({

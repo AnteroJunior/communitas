@@ -74,6 +74,9 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
 
   return (
     <View style={styles.container}>
+      <Text accessibilityRole="header" style={styles.sectionTitle}>
+        Comentários
+      </Text>
       <View style={styles.commentsList}>
         {comments.length ? (
           comments.map((item) => (
@@ -88,7 +91,13 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
       </View>
 
       {commentsError ? (
-        <Text style={styles.errorText}>{commentsError}</Text>
+        <Text
+          style={styles.errorText}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
+          {commentsError}
+        </Text>
       ) : null}
 
       <Controller
@@ -118,12 +127,17 @@ const CommentSection = ({ postId }: CommentSectionProps) => {
 
 const buttonStyle = {
   button: globalStyle.actionButton,
-  text: { color: "#FFF", fontSize: 16 },
+  text: { color: "#1A1A1A", fontSize: 16 },
 };
 
 const styles = StyleSheet.create({
   container: {
     gap: 10,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#1A1A1A",
   },
   commentsList: {
     maxHeight: 180,

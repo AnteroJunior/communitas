@@ -7,12 +7,12 @@ import { router } from "expo-router";
 import { collection, onSnapshot } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import {
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
+    FlatList,
+    Pressable,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -76,26 +76,40 @@ export default function Groups() {
         ListHeaderComponent={
           <View>
             <View style={style.header}>
-              <Text style={globalStyle.mainTitle}>Grupos</Text>
+              <Text style={globalStyle.mainTitle} accessibilityRole="header">
+                Grupos
+              </Text>
               <Pressable
                 style={globalStyle.createButton}
                 onPress={() => router.push("/(tabs)/groups/create-group")}
+                accessibilityRole="button"
+                accessibilityLabel="Criar grupo"
+                accessibilityHint="Abre o formulário para criar um novo grupo"
               >
                 <View style={globalStyle.createButtonInside}>
-                  <Entypo name="plus" size={24} color="white" />
+                  <Entypo name="plus" size={24} color="#1A1A1A" />
                   <Text style={globalStyle.createButtonText}>Criar</Text>
                 </View>
               </Pressable>
             </View>
+            <Text style={style.searchLabel}>Buscar grupos</Text>
             <TextInput
               value={searchGroups}
               defaultValue=""
               placeholder="Buscar grupos..."
               onChangeText={handleChange}
               style={{ ...globalStyle.input, padding: 20, marginBottom: 10 }}
+              accessibilityLabel="Buscar grupos"
+              accessibilityHint="Digite pelo menos duas letras para filtrar"
             />
             {groupsError ? (
-              <Text style={style.errorText}>{groupsError}</Text>
+              <Text
+                style={style.errorText}
+                accessibilityRole="alert"
+                accessibilityLiveRegion="polite"
+              >
+                {groupsError}
+              </Text>
             ) : null}
           </View>
         }
@@ -130,5 +144,11 @@ const style = StyleSheet.create({
     color: "#B42318",
     fontSize: 14,
     marginBottom: 10,
+  },
+  searchLabel: {
+    color: "#1F1F1F",
+    fontSize: 16,
+    fontWeight: "600",
+    marginBottom: 8,
   },
 });

@@ -107,7 +107,7 @@ const LoginForm = () => {
 
 const buttonStyle = {
   button: globalStyle.actionButton,
-  text: { color: "#FFF", fontSize: 18 },
+  text: { color: "#1A1A1A", fontSize: 18 },
 };
 
 export { LoginForm };

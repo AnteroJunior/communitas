@@ -3,18 +3,24 @@ import { Image, StyleSheet, Text, View } from "react-native";
 const ProfilePicture = ({
   initialLetters,
   imageUrl,
+  accessibilityLabel = "Foto de perfil",
 }: {
   initialLetters: string;
   imageUrl?: string;
+  accessibilityLabel?: string;
 }) => {
   return (
-    <View style={{ alignItems: "center" }}>
+    <View
+      style={{ alignItems: "center" }}
+      accessible
+      accessibilityLabel={accessibilityLabel}
+    >
       <View style={styles.img}>
         {imageUrl ? (
           <Image
             source={{ uri: imageUrl }}
             style={styles.avatarImage}
-            accessibilityLabel="Foto de perfil"
+            accessibilityLabel={accessibilityLabel}
           />
         ) : (
           <Text style={styles.text}>{initialLetters}</Text>

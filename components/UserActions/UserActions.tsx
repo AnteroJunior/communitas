@@ -34,12 +34,17 @@ const UserActions = () => {
       <Pressable
         style={style.button}
         onPress={() => router.push("/(tabs)/profile/edit-profile")}
+        accessibilityRole="button"
+        accessibilityLabel="Editar perfil"
+        accessibilityHint="Abre o formulário de edição do perfil"
       >
         <View style={style.view}>
           <Octicons
             name="gear"
             size={28}
             color={globalStyle.secondaryTitle.color}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
           />
           <Text>Editar perfil</Text>
         </View>
@@ -48,15 +53,25 @@ const UserActions = () => {
             name="chevron-right"
             size={28}
             color={globalStyle.secondaryTitle.color}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
           />
         </Text>
       </Pressable>
-      <Pressable style={style.button}>
+      <Pressable
+        style={style.button}
+        onPress={() => router.push("/(tabs)/groups")}
+        accessibilityRole="button"
+        accessibilityLabel="Meus grupos"
+        accessibilityHint="Abre a lista de grupos"
+      >
         <View style={style.view}>
           <Feather
             name="users"
             size={28}
             color={globalStyle.secondaryTitle.color}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
           />
           <Text>Meus grupos</Text>
         </View>
@@ -65,15 +80,25 @@ const UserActions = () => {
             name="chevron-right"
             size={28}
             color={globalStyle.secondaryTitle.color}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
           />
         </Text>
       </Pressable>
-      <Pressable style={style.button}>
+      <Pressable
+        style={style.button}
+        onPress={() => router.push("/(tabs)/events")}
+        accessibilityRole="button"
+        accessibilityLabel="Meus eventos"
+        accessibilityHint="Abre a lista de eventos"
+      >
         <View style={style.view}>
           <Feather
             name="heart"
             size={24}
             color={globalStyle.secondaryTitle.color}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
           />
           <Text>Meus eventos</Text>
         </View>
@@ -82,15 +107,25 @@ const UserActions = () => {
             name="chevron-right"
             size={28}
             color={globalStyle.secondaryTitle.color}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
           />
         </Text>
       </Pressable>
-      <Pressable style={{ padding: 20 }} onPress={logout}>
+      <Pressable
+        style={{ padding: 20, minHeight: 44, justifyContent: "center" }}
+        onPress={logout}
+        accessibilityRole="button"
+        accessibilityLabel="Sair da conta"
+        accessibilityHint="Encerra sua sessão e volta para tela de login"
+      >
         <View style={style.view}>
           <MaterialCommunityIcons
             name="logout"
             size={28}
             color={style.logout.color}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
           />
           <Text style={style.logout}>Sair da conta</Text>
         </View>
@@ -119,8 +154,9 @@ const style = StyleSheet.create({
     alignItems: "center",
     gap: 10,
     fontWeight: "bold",
-    color: "red",
+    color: "#B00020",
   },
 });
 
 export { UserActions };
+

@@ -9,12 +9,12 @@ import { useLocalSearchParams } from "expo-router";
 import { doc, onSnapshot } from "firebase/firestore";
 import { useContext, useEffect, useMemo, useState } from "react";
 import {
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    Image,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -179,6 +179,10 @@ export default function EventDetail() {
             isAttending ? "Cancelar participação" : "Confirmar presença"
           }
           accessibilityHint="Alterna sua presença neste evento"
+          accessibilityState={{
+            disabled: isSavingPresence,
+            busy: isSavingPresence,
+          }}
         >
           <Text style={styles.attendanceButtonText}>
             {isSavingPresence

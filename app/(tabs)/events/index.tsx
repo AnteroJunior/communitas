@@ -74,7 +74,9 @@ export default function Events() {
           <View>
             <View style={style.header}>
               <View style={style.headerTextBlock}>
-                <Text style={globalStyle.mainTitle}>Eventos</Text>
+                <Text style={globalStyle.mainTitle} accessibilityRole="header">
+                  Eventos
+                </Text>
                 <Text
                   style={{
                     ...globalStyle.secondaryTitle,
@@ -87,15 +89,24 @@ export default function Events() {
               <Pressable
                 style={globalStyle.createButton}
                 onPress={() => router.push("/(tabs)/events/create-event")}
+                accessibilityRole="button"
+                accessibilityLabel="Criar evento"
+                accessibilityHint="Abre o formulário para criar um novo evento"
               >
                 <View style={globalStyle.createButtonInside}>
-                  <Entypo name="plus" size={24} color="white" />
+                  <Entypo name="plus" size={24} color="#1A1A1A" />
                   <Text style={globalStyle.createButtonText}>Criar</Text>
                 </View>
               </Pressable>
             </View>
             {eventsError ? (
-              <Text style={style.errorText}>{eventsError}</Text>
+              <Text
+                style={style.errorText}
+                accessibilityRole="alert"
+                accessibilityLiveRegion="polite"
+              >
+                {eventsError}
+              </Text>
             ) : null}
           </View>
         }

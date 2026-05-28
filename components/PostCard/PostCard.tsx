@@ -62,8 +62,11 @@ const PostCard = ({ post, userId, onToggleLike }: PostCardProps) => {
         <Pressable
           onPress={() => setShowComments((prev) => !prev)}
           accessibilityRole="button"
-          accessibilityLabel="Abrir comentários"
+          accessibilityLabel={
+            showComments ? "Fechar comentários" : "Abrir comentários"
+          }
           accessibilityHint="Mostra ou oculta os comentários deste post"
+          accessibilityState={{ expanded: showComments }}
           style={styles.actionButton}
         >
           <Feather name="message-circle" size={18} color="#555" />
