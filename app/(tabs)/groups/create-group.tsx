@@ -1,25 +1,33 @@
 import { CreateGroupForm } from "@/components/CreateGroupForm/CreateGroupForm";
 import { TextWithSubtitle } from "@/components/TitleWithSubtitle/TitleWithSubtitle";
-import { KeyboardAvoidingView, ScrollView, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import {
+    SafeAreaView,
+    useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 export default function CreateGroup() {
+  const insets = useSafeAreaInsets();
   return (
-    <ScrollView style={{ backgroundColor: "white" }}>
-      <SafeAreaView
-        style={{
-          flex: 1,
-          gap: 20,
-          justifyContent: "space-between",
-        }}
+    <SafeAreaView style={{ flex: 1, backgroundColor: "white" }}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={insets.top}
+        style={{ flex: 1 }}
       >
-        <View style={{ paddingHorizontal: 20, gap: 20 }}>
+        <ScrollView
+          contentContainerStyle={{
+            paddingHorizontal: 20,
+            paddingTop: 20,
+            paddingBottom: Math.max(insets.bottom, 24),
+            gap: 20,
+          }}
+          keyboardShouldPersistTaps="handled"
+        >
           <TextWithSubtitle title="Criar grupo" subtitle="Reúna irmãos na fé" />
-        </View>
-        <KeyboardAvoidingView>
           <CreateGroupForm />
-        </KeyboardAvoidingView>
-      </SafeAreaView>
-    </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }

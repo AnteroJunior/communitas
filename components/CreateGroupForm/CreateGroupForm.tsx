@@ -4,9 +4,9 @@ import { CreateGroupFormSchema } from "@/schemas/create-group-form.schema";
 import { globalStyle } from "@/styles/global";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router } from "expo-router";
-import { useContext } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import * as z from "zod";
 import { CustomButton } from "../CustomButton/CustomButton";
 import { ErrorMessage } from "../ErrorMessage/ErrorMessage";
@@ -16,6 +16,13 @@ const GROUP_EMOJIS = ["✝️", "🇻🇦", "🛐", "📖", "❤️", "🎵", "�
 
 const CreateGroupForm = () => {
   const { user } = useContext(UserContext)!;
+
+  const nameRef = useRef<TextInput | null>(null);
+
+  useEffect(() => {
+    // autofocus the group name input when the form mounts
+    nameRef.current?.focus();
+  }, []);
 
   const {
     control,
@@ -79,6 +86,7 @@ const CreateGroupForm = () => {
                 placeholder="Ex: Grupo de Oração"
                 label="Nome do grupo"
                 value={value}
+                ref={nameRef}
                 onChangeText={onChange}
                 onBlur={onBlur}
               />

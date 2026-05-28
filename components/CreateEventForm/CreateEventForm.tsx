@@ -7,9 +7,9 @@ import Feather from "@expo/vector-icons/Feather";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import * as z from "zod";
 import { CustomButton } from "../CustomButton/CustomButton";
@@ -18,6 +18,11 @@ import { InputWithLabel } from "../InputWithLabel/InputWithLabel";
 
 const CreateEventForm = () => {
   const { user } = useContext(UserContext)!;
+  const titleRef = useRef<TextInput | null>(null);
+
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, []);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [coverPreviewUri, setCoverPreviewUri] = useState("");
@@ -113,6 +118,7 @@ const CreateEventForm = () => {
                 label="Título do evento"
                 value={value}
                 onChangeText={onChange}
+                ref={titleRef}
                 onBlur={onBlur}
               />
               {errors.title && <ErrorMessage text={errors.title.message} />}
